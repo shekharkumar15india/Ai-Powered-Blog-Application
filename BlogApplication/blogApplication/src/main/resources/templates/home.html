@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Blog Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body { background: #f2f4f8; padding: 20px; }
+
+    nav {
+        background: #fff;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .nav-brand {
+        font-size: 22px;
+        font-weight: 700;
+        color: #333;
+        text-decoration: none;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 10px; }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: 0.2s ease;
+    }
+
+    .nav-links a:hover { color: #007bff; background: #f0f4ff; }
+
+    .nav-create-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+        font-weight: 600 !important;
+        padding: 8px 18px !important;
+        border-radius: 8px !important;
+    }
+
+    .nav-create-btn:hover {
+        opacity: 0.9;
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+    }
+
+    h1 { text-align: center; margin-bottom: 25px; font-size: 32px; color: #333; }
+
+    .no-posts {
+        text-align: center;
+        color: #999;
+        margin-top: 60px;
+        font-size: 18px;
+    }
+
+    .posts-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        padding: 10px;
+    }
+
+    .post-card {
+        background: white;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .post-card:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    .post-title { font-size: 20px; font-weight: 600; color: #222; margin-bottom: 10px; }
+
+    /* 2. UPDATED: CSS to handle formatted markdown elements */
+    .post-content { font-size: 14px; color: #555; margin-bottom: 15px; line-height: 1.7; flex: 1; overflow: hidden;}
+    .post-content p { margin-bottom: 8px; }
+    .post-content strong { font-weight: 600; color: #333; }
+    .post-content h3 { font-size: 16px; margin: 10px 0; }
+
+    .post-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+    .author { font-size: 13px; color: #999; }
+
+    .read-btn {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+    .read-btn:hover { background: #005ad4; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="nav-brand" th:href="@{/}">📝 MyBlog</a>
+    <div class="nav-links">
+        <a th:href="@{/posts/create}" class="nav-create-btn">✍️ Create Post</a>
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}">Register</a>
+    </div>
+</nav>
+
+<h1>🌟 Latest Posts</h1>
+
+<div class="posts-container" th:if="${posts != null and !posts.empty}">
+    <div class="post-card" th:each="p : ${posts}">
+        <div>
+            <div class="post-title" th:text="${p.title}"></div>
+            <div class="post-content markdown-content" 
+                 th:text="${#strings.length(p.content) > 160 ? #strings.substring(p.content,0,160) + '...' : p.content}">
+            </div>
+        </div>
+        <div class="post-footer">
+            <span class="author">✍️ <span th:text="${p.author != null ? p.author.username : 'Unknown'}"></span></span>
+            <a class="read-btn" th:href="@{/posts/{id}(id=${p.id})}">Read More →</a>
+        </div>
+    </div>
+</div>
+
+<div class="no-posts" th:if="${posts == null or posts.empty}">
+    <p>😕 Abhi koi post nahi hai.</p>
+    <p style="margin-top:10px; font-size:15px;">
+        <a th:href="@{/posts/create}" style="color:#667eea; font-weight:600;">
+            Pehli post banao! →
+        </a>
+    </p>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Saare markdown elements ko select karo
+        const contentDivs = document.querySelectorAll('.markdown-content');
+        
+        contentDivs.forEach(div => {
+            // Raw text lo
+            const rawText = div.textContent;
+            // Markdown ko HTML mein badlo
+            div.innerHTML = marked.parse(rawText);
+        });
+    });
+</script>
+
+</body>
+</html>

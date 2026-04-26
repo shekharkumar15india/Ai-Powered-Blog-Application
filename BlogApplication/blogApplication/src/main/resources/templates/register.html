@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<style>
+body { background: #f5f5f5; font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; }
+.register-container { background: white; padding:30px; border-radius:12px; width:380px; box-shadow:0px 5px 20px rgba(0,0,0,0.2); }
+h2 { text-align:center; margin-bottom:20px; color:#333; }
+.input-group { margin-bottom:15px; }
+label { font-size:14px; color:#444; font-weight:bold; }
+input { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:8px; }
+button { width:100%; padding:12px; background:#4CAF50; color:white; border:none; border-radius:8px; cursor:pointer; font-size:16px; margin-top:10px; }
+button:hover { background:#3e8e41; }
+.error { color:red; text-align:center; margin-bottom:10px; }
+.success { color:green; text-align:center; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<div class="register-container">
+    <h2>Create Account</h2>
+
+    <p th:if="${success}" class="success" th:text="${success}"></p>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form th:action="@{/register}" method="post">
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email"
+             placeholder="example@gmail.com" 
+             pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+             required>
+            
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Choose a username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" 
+            placeholder="Choose a strong password"  
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"
+            title="Password must be 8+ chars, include uppercase, lowercase, number & special char"
+            required>
+            
+             <small style="color: gray;">
+        ✔ At least 8 characters <br>
+        ✔ One uppercase (A-Z) <br>
+        ✔ One lowercase (a-z) <br>
+        ✔ One number (0-9) <br>
+        ✔ One special character (@$!%*?&)
+    </small>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+    <p class="login-link">Already have an account? <a th:href="@{/login}">Login here</a></p>
+</div>
+</body>
+</html>

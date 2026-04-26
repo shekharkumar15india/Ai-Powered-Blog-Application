@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${post.title}">Post</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: #f2f4f8;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 15px;
+        text-decoration: none;
+        background: #6c63ff;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #4c44d6;
+    }
+
+    h1 {
+        margin-top: 10px;
+        font-size: 30px;
+        color: #222;
+        margin-bottom: 10px;
+    }
+
+    /* 2. UPDATED: Content styling for better Markdown rendering */
+    .content {
+        margin-top: 20px;
+        line-height: 1.8;
+        font-size: 17px;
+        color: #444;
+        background: #fafafa;
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 5px solid #6c63ff;
+    }
+
+    .content h1, .content h2, .content h3 { margin: 20px 0 10px 0; color: #333; }
+    .content p { margin-bottom: 12px; }
+    .content ul, .content ol { padding-left: 25px; margin-bottom: 12px; }
+    .content strong { font-weight: 600; color: #222; }
+
+    .author-box {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .btn-row {
+        margin-top: 25px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .delete-btn {
+        background: #ff4d4d;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 18px;
+        text-decoration: none;
+        transition: 0.3s ease;
+        font-size: 14px;
+    }
+
+    .delete-btn:hover {
+        background: #d93636;
+    }
+
+    @media(max-width: 600px) {
+        .container { padding: 20px; }
+        h1 { font-size: 26px; }
+        .content { font-size: 16px; }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <a th:href="@{/}" class="back-btn">← Back</a>
+
+    <h1 th:text="${post.title}"></h1>
+
+    <div class="author-box">
+        ✍️ Author:
+        <span th:text="${post.author != null ? post.author.username : 'Unknown'}"></span>
+    </div>
+
+    <div id="markdown-content" class="content"></div>
+    
+    <div id="raw-content" style="display: none;" th:text="${post.content}"></div>
+
+    <div class="btn-row">
+        <a class="delete-btn" th:href="@{/posts/delete/{id}(id=${post.id})}" 
+           onclick="return confirm('Do you want to delete the post?')">
+            Delete Post
+        </a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const rawContent = document.getElementById('raw-content').textContent;
+        const displayDiv = document.getElementById('markdown-content');
+        
+        if (rawContent) {
+            displayDiv.innerHTML = marked.parse(rawContent);
+        }
+    });
+</script>
+
+</body>
+</html>

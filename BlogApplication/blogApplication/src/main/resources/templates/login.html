@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f5f5f5; display:flex; justify-content:center; align-items:center; height:100vh; }
+.login-container { background:white; padding:30px; border-radius:12px; width:350px; box-shadow:0 3px 12px rgba(0,0,0,0.15); }
+input { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #ccc; }
+button { width:100%; padding:10px; background:#28a745; color:white; border:none; border-radius:6px; cursor:pointer; }
+button:hover { background:#1e7e34; }
+.error { color:red; text-align:center; }
+.success { color:green; text-align:center; }
+</style>
+</head>
+<body>
+<div class="login-container">
+    <h3>Welcome to our Blog Platform!</h3>
+    <h2>Login</h2>
+
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+    <p th:if="${success}" class="success" th:text="${success}"></p>
+
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Enter your Username" required/>
+        <input type="password" name="password" placeholder="Enter your Password" required/>
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a th:href="@{/register}">Register here</a></p>
+</div>
+</body>
+</html>

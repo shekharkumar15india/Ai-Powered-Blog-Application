@@ -1,0 +1,57 @@
+# ===============================
+# Spring Boot / Maven
+# ===============================
+target/
+*.jar
+*.war
+*.log
+
+# ===============================
+# IDE Files
+# ===============================
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===============================
+# OS Files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Logs
+# ===============================
+logs/
+*.log
+
+# ===============================
+# Environment / Secrets
+# ===============================
+.env
+.env.*
+application.properties
+application.yml
+
+# (Optional: keep a sample config)
+!application-example.properties
+
+# ===============================
+# Node (if frontend used)
+# ===============================
+node_modules/
+
+# ===============================
+# Build folders
+# ===============================
+build/
+dist/
+
+# ===============================
+# Temp files
+# ===============================
+*.tmp
+*.swp
